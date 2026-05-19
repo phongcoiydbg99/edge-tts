@@ -1,4 +1,39 @@
-# edge-tts
+# edge-tts (fork with viseme support)
+
+> 🎭 **This fork adds Viseme event emission** (Azure Speech schema, viseme_id 0-21
+> + offset). Lets you drive lip-sync animation without paying for the Azure
+> Speech SDK. See [VISEME_PATCH.md](./VISEME_PATCH.md) for details.
+>
+> **Install from this fork:**
+> ```bash
+> # Pinned tag (recommended for production):
+> pip install git+https://github.com/phongcoiydbg99/edge-tts.git@v7.2.8-viseme.1
+>
+> # Or latest branch (auto-rebased weekly from upstream):
+> pip install git+https://github.com/phongcoiydbg99/edge-tts.git@viseme
+> ```
+>
+> **Quick example:**
+> ```python
+> from edge_tts import Communicate
+> import asyncio
+>
+> async def main():
+>     c = Communicate("Hello world", "en-US-AvaNeural")
+>     async for chunk in c.stream():
+>         if chunk["type"] == "Viseme":
+>             print(chunk["text"], chunk["offset"] / 10000, "ms")
+>         elif chunk["type"] == "audio":
+>             ...  # write chunk["data"] to file
+>
+> asyncio.run(main())
+> ```
+>
+> Branch `master` mirrors upstream [rany2/edge-tts](https://github.com/rany2/edge-tts).
+> Branch `viseme` = master + the patch. A GitHub Action auto-rebases `viseme`
+> every Monday to track upstream releases.
+>
+> ---
 
 `edge-tts` is a Python module that allows you to use Microsoft Edge's online text-to-speech service from within your Python code or using the provided `edge-tts` or `edge-playback` command.
 
