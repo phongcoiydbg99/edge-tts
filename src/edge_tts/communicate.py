@@ -397,6 +397,13 @@ class Communicate:
                     "duration": current_duration,
                     "text": unescape(meta_obj["Data"]["text"]["Text"]),
                 }
+            if meta_type == "Viseme":
+                return {
+                    "type": "Viseme",
+                    "offset": meta_obj["Data"]["Offset"] + self.state["offset_compensation"],
+                    "duration": 0,
+                    "text": str(meta_obj["Data"]["VisemeId"]),
+                }
             if meta_type in ("SessionEnd",):
                 continue
             raise UnknownResponse(f"Unknown metadata type: {meta_type}")
@@ -433,7 +440,7 @@ class Communicate:
                 "Content-Type:application/json; charset=utf-8\r\n"
                 "Path:speech.config\r\n\r\n"
                 '{"context":{"synthesis":{"audio":{"metadataoptions":{'
-                f'"sentenceBoundaryEnabled":"{sq}","wordBoundaryEnabled":"{wd}"'
+                f'"sentenceBoundaryEnabled":"{sq}","wordBoundaryEnabled":"{wd}","visemeEnabled":"true"'
                 "},"
                 '"outputFormat":"audio-24khz-48kbitrate-mono-mp3"'
                 "}}}}\r\n"

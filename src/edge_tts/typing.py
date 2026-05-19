@@ -10,11 +10,11 @@ from typing_extensions import Literal, NotRequired, TypedDict
 class TTSChunk(TypedDict):
     """TTS chunk data."""
 
-    type: Literal["audio", "WordBoundary", "SentenceBoundary"]
+    type: Literal["audio", "WordBoundary", "SentenceBoundary", "Viseme"]
     data: NotRequired[bytes]  # only for audio
     duration: NotRequired[float]  # only for WordBoundary and SentenceBoundary
-    offset: NotRequired[float]  # only for WordBoundary and SentenceBoundary
-    text: NotRequired[str]  # only for WordBoundary and SentenceBoundary
+    offset: NotRequired[float]  # for WordBoundary, SentenceBoundary, and Viseme
+    text: NotRequired[str]  # for WordBoundary, SentenceBoundary; Viseme: stringified id
 
 
 class VoiceTag(TypedDict):
